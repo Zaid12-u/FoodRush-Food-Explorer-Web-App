@@ -1,0 +1,112 @@
+/* bottom-nav.css */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.85));
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 140, 0, 0.2);
+  z-index: 1000;
+  padding: 0;
+}
+
+.bottom-nav__inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 8px 16px 12px;
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 20px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  position: relative;
+  min-width: 70px;
+}
+
+.bottom-nav__item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: rgba(255, 140, 0, 0.1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bottom-nav__item:hover {
+  color: rgba(255, 140, 0, 0.9);
+}
+
+.bottom-nav__item:hover::before {
+  opacity: 1;
+}
+
+.bottom-nav__item.is-active {
+  color: #ff8c00;
+}
+
+.bottom-nav__item.is-active::before {
+  opacity: 1;
+  background: rgba(255, 140, 0, 0.15);
+}
+
+.bottom-nav__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.bottom-nav__item:hover .bottom-nav__icon {
+  transform: translateY(-2px);
+}
+
+.bottom-nav__item.is-active .bottom-nav__icon {
+  transform: scale(1.1);
+}
+
+.bottom-nav__icon svg {
+  display: block;
+}
+
+.bottom-nav__label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.bottom-nav__item.is-active .bottom-nav__label {
+  font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .bottom-nav__item {
+    padding: 8px 16px;
+    min-width: 60px;
+  }
+
+  .bottom-nav__label {
+    font-size: 11px;
+  }
+}
+
+/* Safe area for devices with notches */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
